@@ -1,0 +1,57 @@
+name: Daily Job Tracker
+
+on:
+  schedule:
+    # 03:47 UTC == 09:17 AM IST
+    - cron: "47 3 * * *"
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Run without sending Telegram or committing state.json"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  track-jobs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Run filter unit tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Run job tracker
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          if [ "${{ inputs.dry_run }}" = "true" ]; then
+            python -m tracker.main --dry-run --preview
+          else
+            python -m tracker.main
+          fi
+
+      - name: Commit updated state.json
+        if: inputs.dry_run != true && !cancelled()
+        run: |
+          if git diff --quiet state.json; then
+            echo "state.json unchanged; nothing to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add state.json
+          git commit -m "chore: update seen job hashes"
+          git push

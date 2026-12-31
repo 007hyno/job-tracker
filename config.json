@@ -1,0 +1,165 @@
+{
+  "sources": [
+    {
+      "name": "Persistent Systems",
+      "platform": "zwayam",
+      "enabled": true,
+      "config": {
+        "api_url": "https://public.zwayam.com/jobs/search",
+        "domain": "careers.persistent.com",
+        "company_id": "MTYzNDQ=",
+        "job_url_template": "https://careers.persistent.com/jobview/{job_url}",
+        "max_pages": 120,
+        "page_delay_seconds": 0.15
+      }
+    },
+    {
+      "name": "Coforge",
+      "platform": "zwayam",
+      "enabled": true,
+      "config": {
+        "api_url": "https://public.zwayam.com/jobs/search",
+        "domain": "careers.coforge.com",
+        "company_id": "MTUxNzM=",
+        "job_url_template": "https://careers.coforge.com/coforge/jobview/{job_url}",
+        "max_pages": 60,
+        "page_delay_seconds": 0.15
+      }
+    },
+    {
+      "name": "Cognizant",
+      "platform": "cognizant_xml",
+      "enabled": true,
+      "config": {
+        "feed_url": "https://careers.cognizant.com/india-en/jobs/xml/"
+      }
+    },
+    {
+      "name": "Thoughtworks",
+      "platform": "ashby",
+      "enabled": true,
+      "config": {
+        "api_url": "https://api.ashbyhq.com/posting-api/job-board/thoughtworks?includeCompensation=true"
+      }
+    }
+  ],
+  "filters": {
+    "must_have_patterns": [
+      {
+        "label": "Java",
+        "pattern": "\\bjava\\b(?!\\s*-?\\s*script)"
+      },
+      {
+        "label": "Spring Boot",
+        "pattern": "\\bspring[\\s-]*boot\\b"
+      }
+    ],
+    "experience": {
+      "target_min": 1.0,
+      "target_max": 4.0,
+      "reject_min_above": 4.0
+    },
+    "cities": [
+      { "canonical": "Greater Noida", "aliases": ["greater noida"] },
+      { "canonical": "Noida", "aliases": ["noida"] },
+      { "canonical": "Gurugram", "aliases": ["gurugram", "gurgaon"] },
+      { "canonical": "Mumbai", "aliases": ["mumbai", "navi mumbai", "bombay"] },
+      { "canonical": "Pune", "aliases": ["pune"] },
+      { "canonical": "Bengaluru", "aliases": ["bengaluru", "bangalore"] },
+      { "canonical": "Hyderabad", "aliases": ["hyderabad"] }
+    ],
+    "remote_patterns": [
+      "\\bremote\\b",
+      "\\bwork\\s+from\\s+home\\b",
+      "\\bwfh\\b"
+    ],
+    "india_markers": [
+      "india",
+      "noida",
+      "greater noida",
+      "gurugram",
+      "gurgaon",
+      "mumbai",
+      "navi mumbai",
+      "pune",
+      "bangalore",
+      "bengaluru",
+      "hyderabad",
+      "chennai",
+      "kolkata",
+      "delhi",
+      "coimbatore",
+      "ahmedabad",
+      "indore",
+      "kochi",
+      "jaipur",
+      "chandigarh",
+      "nagpur",
+      "thiruvananthapuram",
+      "trivandrum",
+      "bhubaneswar",
+      "karnataka",
+      "maharashtra",
+      "telangana",
+      "uttar pradesh",
+      "haryana",
+      "tamil nadu"
+    ],
+    "title_exclude_patterns": [
+      "\\bqa\\b",
+      "\\bquality\\s+assurance\\b",
+      "\\bquality\\s+engineer(?:ing)?\\b",
+      "\\btest(?:er|ing|s)?\\b",
+      "\\bsdet\\b",
+      "\\bsupport\\b",
+      "\\bmaintenance\\b",
+      "\\bmaintainer\\b"
+    ],
+    "description_exclude_patterns": [
+      { "label": "production support", "pattern": "\\bproduction\\s+support\\b" },
+      { "label": "prod support", "pattern": "\\bprod\\s+support\\b" },
+      { "label": "L1/L2/L3 support", "pattern": "\\bl[123](?:\\s*[/,&\\-]\\s*l?[123])*\\s+support\\b" },
+      { "label": "L1/L2/L3 support", "pattern": "\\bsupport\\s*\\(?\\s*l[123](?:\\s*[/,&\\-]\\s*l?[123])*\\s*\\)?" },
+      { "label": "maintenance project", "pattern": "\\bmaintenance\\s+projects?\\b" },
+      { "label": "rotational shift", "pattern": "\\brotational\\s+shifts?\\b" },
+      { "label": "night shift", "pattern": "\\bnight\\s+shifts?\\b" },
+      { "label": "24x7", "pattern": "\\b24\\s*[xX*/]\\s*7\\b" }
+    ],
+    "flags": [
+      {
+        "label": "Java 17+",
+        "pattern": "\\bjava\\s*(?:17|18|19|20|21|22|23|24|25)\\b|\\bjava\\s*17\\s*\\+|\\bjdk\\s*(?:17|21)\\b"
+      },
+      {
+        "label": "microservices",
+        "pattern": "\\bmicro[\\s-]?services?\\b"
+      },
+      {
+        "label": "REST",
+        "pattern": "\\brest(?:ful)?\\s*(?:apis?|services?|web\\s*services?)?\\b"
+      },
+      {
+        "label": "SQL",
+        "pattern": "\\b(?:sql|postgresql|postgres|mysql|oracle\\s*db|pl/?sql|mssql|sql\\s*server)\\b"
+      },
+      {
+        "label": "CI/CD",
+        "pattern": "\\bci\\s*/\\s*cd\\b|\\bjenkins\\b|\\bgithub\\s+actions\\b|\\bgitlab\\s+ci\\b|\\bazure\\s+devops\\b"
+      }
+    ],
+    "truncation": {
+      "min_length": 200,
+      "suffix_patterns": [
+        "\\.\\.\\.$",
+        "…$",
+        "read\\s+more\\s*$",
+        "view\\s+more\\s*$",
+        "see\\s+more\\s*$",
+        "\\.\\.\\.\\s*\\[?more\\]?\\s*$"
+      ]
+    }
+  },
+  "telegram": {
+    "max_message_length": 3900
+  }
+}
